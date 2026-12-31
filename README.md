@@ -59,12 +59,14 @@ Open `notebooks/eda.ipynb`.
 
 The deployed app needs outbound access to `api.frankfurter.dev` for the initial ETL run.
 
+
 ## Important interpretation notes
 
 - ECB reference rates are reference values, not live executable Forex bid/ask prices.
 - Weekend/holiday gaps reflect the provider's publication calendar and are not automatically data errors.
 - Currency volatility is compared using standard deviation of daily percentage changes, not raw exchange-rate levels.
 - Correlation is calculated between daily percentage changes. Correlation does not imply causation.
+
 
 ## Data source
 
