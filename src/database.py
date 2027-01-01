@@ -60,3 +60,24 @@ def load_rates(df, db_path=DB_PATH):
         print(f"Loaded/upserted {len(records):,} observations. Database now has {count:,} rows.")
     finally:
         conn.close()
+
+def export_rates_to_csv(db_path=DB_PATH, csv_path="data/currency_rates.csv"):
+    """Export all stored observations to a reproducible CSV file."""
+    csv_file = Path(csv_path)
+    csv_file.parent.mkdir(parents=True, exist_ok=True)
+
+    conn = get_connection(db_path)
+    try:
+        df = pd.read_sql_query(
+            "SELECT date, base, quote, rate FROM rates ORDER BY date, quote",
+            conn
+        )
+    finally:
+        conn.close()
+
+    if df.empty:
+        raise ValueError("Cannot export CSV: the rates database contains no observations.")
+
+    df.to_csv(csv_file, index=False)
+    print(f"Exported {len(df):,} observations to {csv_file}.")
+    return csv_file
